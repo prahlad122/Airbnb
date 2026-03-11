@@ -24,4 +24,5 @@ listingRouter.post("/update/:id",isAuth,upload.fields([
     {name:"image3",maxCount:1}
 ]),updateListing)
 
+
 export default listingRouter

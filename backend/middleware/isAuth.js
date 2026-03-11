@@ -13,10 +13,15 @@ const isAuth = async (req,res,next) => {
         req.userId = verifyToken.userId
         next()
 
-    } catch (error) {
-        res.status(500).json({message:`isAuth error ${error}`})
+    // } catch (error) {
+    //     res.status(500).json({message:`isAuth error ${error}`})
         
-    }
+    // }
+
+    } catch (error) {
+    console.log("FULL ERROR:", error) // ← add this
+    return res.status(500).json({message: error.message}) // ← change this
+}
     
 }
 export default isAuth
